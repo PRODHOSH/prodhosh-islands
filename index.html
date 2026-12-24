@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prodhosh V S, full-stack developer and designer in Chennai</title>
+<meta name="description" content="Prodhosh V S is a freelance full-stack developer and designer in Chennai, India. Websites, web apps, mobile apps and AI features. Fly a small plane over nine islands to see the work, or read it as a page.">
+<meta name="keywords" content="Prodhosh, Prodhosh V S, freelance full-stack developer, freelance web developer India, web developer Chennai, Next.js developer, React developer, web app development, mobile app development, AI developer, RAG chatbot developer, automation developer, UI UX designer, logo design, Three.js portfolio, 3D portfolio website">
+<meta name="author" content="Prodhosh V S">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#f8eed6">
+<link rel="canonical" href="%SITE%">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Prodhosh">
+<meta property="og:site_name" content="Prodhosh V S">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="%SITE%">
+<meta property="og:title" content="Prodhosh V S, full-stack developer and designer">
+<meta property="og:description" content="My work is spread over nine islands, and you have a plane. Fly around, or read it as a page.">
+<meta property="og:image" content="%SITE%og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small red plane, a great wave and Mount Fuji, drawn like a woodblock print">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@prodhosh3">
+<meta name="twitter:creator" content="@prodhosh3">
+<meta name="twitter:title" content="Prodhosh V S, full-stack developer and designer">
+<meta name="twitter:description" content="My work is spread over nine islands, and you have a plane.">
+<meta name="twitter:image" content="%SITE%og.jpg">
+<link rel="alternate" type="text/markdown" href="./index.md" title="This page as Markdown">
+<link rel="describedby" type="text/markdown" href="./llms.txt">
+<link rel="sitemap" type="application/xml" href="./sitemap.xml">
+<link rel="me" href="https://github.com/prodhosh">
+<link rel="me" href="https://www.linkedin.com/in/prodhoshvs">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/page.css">
+</head>
+<body class="loading">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="ui">
+  <div id="labels" aria-hidden="true"></div>
+  <section id="title" aria-label="Welcome">
+    <div class="t-main">
+      <h1><span>Prodhosh</span> <span>V S</span></h1>
+      <p class="t-sub">Freelance full-stack developer and designer. My work is spread over nine islands, and you have a plane.</p>
+      <p class="t-xmas">Merry Christmas. It's snowing on the islands.</p>
+      <div class="t-actions">
+        <button id="begin" class="btn big" type="button" disabled><span class="b-load">Inking the islands</span><span class="b-go">Start flying</span><i aria-hidden="true"></i></button>
+        <button class="btn quiet read" type="button" data-plain><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.500h8.500L19 7v14.500H6ZM14 2.500V7.500h5M9 12h7M9 16h7"/></svg>Read it as a page</button>
+      </div>
+      <!--links-->
+      <p class="t-keys" data-desktop><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys. No skill needed, the plane helps you land.</p>
+      <p class="t-keys" data-touch>Left thumb steers. The plane helps you land.</p>
+    </div>
+  </section>
+  <div id="hud" hidden>
+    <button id="dest" type="button" aria-label="Choose a destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z"/></svg><span><b></b><small></small></span></button>
+    <nav id="tools" aria-label="Game controls">
+      <button type="button" id="hire" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.500" width="18" height="12.500" rx="2.500"/><path d="M8.500 7.500V6A2 2 0 0 1 10.500 4h3a2 2 0 0 1 2 2v1.500M3 13h18M12 11.800v2.600"/></svg>Hire me</button>
+      <button type="button" data-open="map" class="tool"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 6.500 5.500-2.500 6 2.500 5.500-2.500v13.500L15 20l-6-2.500L3.500 20ZM9 4v13.500M15 6.500V20"/></svg>Map</button>
+      <button type="button" data-open="help" class="tool" id="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg>Menu</button>
+    </nav>
+    <div id="gauges" aria-hidden="true"><div class="lever"><i></i><b></b></div><dl><div><dt>Speed, km/h</dt><dd id="g-spd">0</dd></div><div><dt>Height, m</dt><dd id="g-alt">0</dd></div></dl></div>
+    <button id="radar" type="button" data-open="map" aria-label="Open the map"><canvas width="336" height="336"></canvas></button>
+    <div id="fact" class="off" aria-live="polite"></div>
+    <div id="heat" class="off"><div><b role="status">Getting hot</b><i aria-hidden="true"></i></div><button type="button" id="cool" class="btn">Cool down</button></div>
+    <div id="race" class="off" role="timer"><b>0:00.0</b><span></span></div>
+    <div id="count3" aria-hidden="true"></div>
+    <div id="hint" role="status" aria-live="polite"></div>
+    <div id="touch" aria-hidden="true"><div id="stick"><i></i></div><div id="power"><i></i><span>Power</span></div><button id="brake" type="button" tabindex="-1">Slow</button><button id="horn" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3l10 4.500V5L7 9.500ZM20 9.500v5"/></svg></button></div>
+  </div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="ticket" aria-live="polite"></div>
+  <article id="card" aria-labelledby="card-t" hidden tabindex="-1">
+    <header><div><h2 id="card-t"></h2><p class="kicker"></p></div><button type="button" class="x" id="leave" aria-label="Close and go back to the plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+    <div class="body" data-scroll tabindex="0"></div>
+    <footer><button type="button" class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><p id="pos"></p><button type="button" class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button><button type="button" id="all" class="btn quiet"></button><button type="button" id="takeoff" class="btn">Take off</button></footer>
+  </article>
+  <dialog id="map" aria-labelledby="map-t"><div class="sheet"><header><div><h2 id="map-t">Where to?</h2><p class="m-note"></p></div><button type="button" class="x" data-close aria-label="Close the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header><div class="m-chart"></div><ol class="m-list"></ol></div></dialog>
+  <dialog id="stamps" aria-labelledby="st-t"><div class="sheet"><header><h2 id="st-t">Stamp book</h2><button type="button" class="x" data-close aria-label="Close the stamp book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header><p class="st-note"></p><ul class="st-grid"></ul><h3>Things people have seen out there</h3><ul class="st-secrets"></ul></div></dialog>
+  <dialog id="help" aria-labelledby="h-t"><div class="sheet"><header><h2 id="h-t">Menu</h2><button type="button" class="x" data-close aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+    <div class="cols"><section><h3>How to fly</h3>
+      <dl class="keys" data-desktop><div><dt class="wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Steer</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Faster</dd></div><div><dt><kbd>Space</kbd></dt><dd>Slower</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Barrel roll</dd></div><div><dt><kbd>H</kbd></dt><dd>Horn</dd></div><div><dt><kbd>R</kbd></dt><dd>Nearest runway</dd></div><div><dt><kbd>1</kbd>to<kbd>9</kbd></dt><dd>Fly to an island</dd></div></dl>
+      <dl class="keys" data-touch><div><dt>Left thumb</dt><dd>Drag to steer</dd></div><div><dt>Right thumb</dt><dd>Slide for speed</dd></div></dl>
+      <p>Let go near a runway and the plane lands itself. Drag the view to look around.</p></section>
+    <section><fieldset class="tiles"><legend>Time of day</legend><div><label><input type="radio" name="time" value="day"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#9fd0d3"/><circle cx="78" cy="16" r="7.500" fill="#f2bf4b"/><path d="M14 44 39 17h6l25 27Z" fill="#5d83a3"/><path d="m33 23.500 6-6.500h6l6 6.500-4 3-4-3-3 4-3-3Z" fill="#fff"/><rect width="100" y="43" height="15" fill="#2f6f9a"/></svg><span>Day</span></label><label><input type="radio" name="time" value="sunset"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#f2b07c"/><circle cx="74" cy="42" r="14" fill="#d5431f"/><path d="M14 44 39 17h6l25 27Z" fill="#7c5470"/><path d="m33 23.500 6-6.500h6l6 6.500-4 3-4-3-3 4-3-3Z" fill="#ffe3c4"/><rect width="100" y="43" height="15" fill="#8a4a58"/><path d="M62 48h24M67 53h14" stroke="#f2b07c" stroke-width="2"/></svg><span>Sunset</span></label><label><input type="radio" name="time" value="night"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#202b58"/><path d="M80 9a8.500 8.500 0 1 0 6 13A9 9 0 0 1 80 9Z" fill="#f7e6ae"/><g fill="#f7e6ae"><circle cx="12" cy="12" r="1.300"/><circle cx="26" cy="20" r="1"/><circle cx="58" cy="9" r="1.300"/><circle cx="92" cy="33" r="1"/></g><path d="M14 44 39 17h6l25 27Z" fill="#3a4a80"/><path d="m33 23.500 6-6.500h6l6 6.500-4 3-4-3-3 4-3-3Z" fill="#c9d3ee"/><rect width="100" y="43" height="15" fill="#141c40"/></svg><span>Night</span></label></div></fieldset>
+      <fieldset class="tiles"><legend>Weather</legend><div><label><input type="radio" name="sky" value="clear"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#9fd0d3"/><circle cx="50" cy="29" r="12" fill="#f2bf4b"/><path d="M50 7v5M50 46v5M28 29h5M67 29h5M34.500 13.500l3.500 3.500M62 41l3.500 3.500M65.500 13.500 62 17M38 41l-3.500 3.500" stroke="#f2bf4b" stroke-width="3"/></svg><span>Clear</span></label><label><input type="radio" name="sky" value="rain"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#7f9bab"/><path transform="translate(33 11)" d="M6 16a6 6 0 0 1 .8-12A9 9 0 0 1 24 3.500 6.300 6.300 0 1 1 27 16Z" fill="#33475f"/><path d="m39 33-4 9M50 33l-4 9M61 33l-4 9M46 44l-2.500 6M57 44l-2.500 6" stroke="#e6f0f2" stroke-width="2.600"/></svg><span>Rain</span></label><label><input type="radio" name="sky" value="xmas"><svg viewBox="0 0 100 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" y="0" height="58" fill="#31517c"/><path d="M0 47q26-8 52-2t48-2v15H0Z" fill="#f7f4ec"/><path d="M50 12 59 25h-4l8 11h-5l7 11H35l7-11h-5l8-11h-4Z" fill="#2f7a55"/><path d="m50 5 1.800 3.700 4 .5-3 2.800.8 4L50 14l-3.600 2 .8-4-3-2.800 4-.5Z" fill="#f2bf4b"/><g fill="#dd4a28"><circle cx="46" cy="29" r="2"/><circle cx="54" cy="35" r="2"/><circle cx="44" cy="42" r="2"/></g><g fill="#fff"><circle cx="14" cy="14" r="2"/><circle cx="26" cy="30" r="1.700"/><circle cx="78" cy="12" r="1.700"/><circle cx="86" cy="30" r="2"/></g></svg><span>Christmas</span></label></div></fieldset>
+      <div class="switches"><label class="switch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l5 4v-13l-5 4ZM16 9a4.200 4.200 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><b>Sound</b><input type="checkbox" role="switch" id="s-music"></label><label class="switch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><b>Music</b><input type="checkbox" role="switch" id="s-tune"></label><label class="switch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4Z"/><circle cx="12" cy="13.500" r="3.200"/></svg><b>Calm camera</b><input type="checkbox" role="switch" id="s-calm"></label><label class="switch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12.500 15.500 16 19l4-3.500"/></svg><b>Pull to climb</b><input type="checkbox" role="switch" id="s-inv"></label></div></section></div>
+    <div class="m-foot"><button class="btn quiet" type="button" data-open="games"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.500M5 4.500h13.500l-3 4.500 3 4.500H5"/></svg>Challenges</button><button class="btn quiet" type="button" data-open="hangar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h13v5H4ZM17 7h3v5.500h-8.500V16M10 16h3v5h-3Z"/></svg>Paint and flag</button><button class="btn quiet" type="button" data-notes><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.500h4M10.500 3v4.500C8 9 7.500 10.500 7.500 12.500V20a1.500 1.500 0 0 0 1.500 1.500h6a1.500 1.500 0 0 0 1.500-1.500v-7.500c0-2-.5-3.500-3-5V3M10 13h4M10 16.500h4"/></svg>Send a bottle</button><button class="btn quiet" type="button" data-open="stamps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M6 16.500h12V14a2 2 0 0 0-2-2h-2.200c-1-2 .7-3.200.7-5.300a2.500 2.500 0 0 0-5 0c0 2.100 1.700 3.300.7 5.300H8a2 2 0 0 0-2 2Z"/></svg>Stamp book<span id="count"></span></button><button class="btn quiet" type="button" data-plain><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8.500L19 8v12.500H6ZM14 3.500V8.500h5M9 12.500h7M9 16.500h5"/></svg>Read it as a page</button><button class="btn quiet" type="button" data-space hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7.600 14.700C4.300 16.700 2.300 18.300 2.800 19.200c.9 1.500 7.200-.8 13.200-4.400 5.200-3.200 6.900-6.500 5.300-7.500-.8-.5-2.600-.1-5 .9"/></svg>Fly in space</button></div></div></dialog>
+  <dialog id="games" aria-labelledby="g-t" data-view="list"><div class="sheet"><header><div><h2 id="g-t">Challenges</h2><p class="m-note" id="g-note"></p></div><button type="button" class="x" data-close aria-label="Close the challenges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+    <ul id="g-list"></ul>
+    <section aria-labelledby="g-title"><button type="button" id="g-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>All challenges</button><h3 id="g-title"></h3><p id="g-goal"></p><ul id="g-par" aria-label="Medals"></ul><button type="button" id="g-play" class="btn">Go there and play</button><div id="g-board" aria-live="polite"></div>
+      <form id="g-name"><label for="g-who">Name on the board</label><div><input id="g-who" autocomplete="off" spellcheck="false" placeholder="A pilot"><button class="btn quiet" type="submit">Save</button></div><p id="g-said" role="status"></p></form></section></div></dialog>
+  <dialog id="hangar" aria-labelledby="ha-t"><div class="sheet"><header><div><h2 id="ha-t">Hangar</h2><p class="m-note" id="h-note"></p></div><button type="button" class="x" data-close aria-label="Close the hangar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+    <fieldset class="tins"><legend class="sr">Paint</legend><div id="h-tins"></div></fieldset>
+    <section class="flagged"><canvas id="h-flag" width="512" height="300" role="img"></canvas><div><h3>Your flag</h3><p>It goes up wherever you land on another world.</p><label for="h-text">Words</label><input id="h-text" autocomplete="off" spellcheck="false" placeholder="No words"><fieldset class="dots"><legend>Colour</legend><div id="h-cloths"></div></fieldset><fieldset class="dots"><legend>Picture</legend><div id="h-marks"></div></fieldset></div></section></div></dialog>
+  <dialog id="notes" aria-labelledby="n-t"><div class="sheet"><header><h2 id="n-t">Notes</h2><button type="button" class="x" data-close aria-label="Close the notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+    <form id="n-form"><label for="n-text">Your message</label><textarea id="n-text" rows="2" placeholder="Something kind, or useful, or both"></textarea><small id="n-left"></small><label for="n-name">Your name, if you like</label><div><input id="n-name" autocomplete="off" spellcheck="false"><button class="btn" id="n-send" type="submit">Leave it here</button></div><p id="n-said" role="status"></p></form>
+    <ul id="n-list"></ul></div></dialog>
+  <div id="slam" aria-hidden="true"></div>
+  <div id="wipe" aria-hidden="true"></div>
+</div>
+<main id="plain"><!--plain--></main>
+<noscript><style>body{overflow:auto!important}#ui,#world{display:none!important}#plain{display:block!important}</style></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
